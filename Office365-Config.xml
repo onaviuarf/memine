@@ -1,0 +1,64 @@
+<Configuration>
+  <!--
+    Configurazione per l'installazione di Microsoft 365 Apps for Enterprise
+    Documentazione: https://docs.microsoft.com/it-it/deployoffice/office-deployment-tool-configuration-options
+  -->
+
+  <!-- Edizione e canale di aggiornamento -->
+  <Add OfficeClientEdition="64" Channel="Current">
+
+    <!-- Office 365 ProPlus -->
+    <Product ID="O365ProPlusRetail">
+      <!-- Lingue -->
+      <Language ID="it-it" />
+      <Language ID="en-us" />
+
+      <!-- App escluse dall'installazione -->
+      <ExcludeApp ID="Groove" />      <!-- OneDrive for Business (vecchio) -->
+      <ExcludeApp ID="Lync" />        <!-- Skype for Business -->
+      <!-- <ExcludeApp ID="Teams" /> -->     <!-- Teams - decommentare per escludere -->
+      <!-- <ExcludeApp ID="OneDrive" /> --> <!-- OneDrive - decommentare per escludere -->
+    </Product>
+
+    <!-- Opzionale: Visio -->
+    <!--
+    <Product ID="VisioProRetail">
+      <Language ID="it-it" />
+    </Product>
+    -->
+
+    <!-- Opzionale: Project -->
+    <!--
+    <Product ID="ProjectProRetail">
+      <Language ID="it-it" />
+    </Product>
+    -->
+
+  </Add>
+
+  <!-- Proprietà generali -->
+  <Property Name="SharedComputerLicensing" Value="0" />
+  <Property Name="PinIconsToTaskbar" Value="TRUE" />
+  <Property Name="SCLCacheOverride" Value="0" />
+  <Property Name="AUTOACTIVATE" Value="1" />
+  <Property Name="FORCEAPPSHUTDOWN" Value="TRUE" />
+  <Property Name="DeviceBasedLicensing" Value="0" />
+
+  <!-- Aggiornamenti automatici -->
+  <Updates Enabled="TRUE" />
+
+  <!-- Rimuove versioni precedenti di Office (MSI) -->
+  <RemoveMSI />
+
+  <!-- Impostazioni app -->
+  <AppSettings>
+    <Setup Name="Company" Value="La Tua Azienda" />
+  </AppSettings>
+
+  <!-- Display: None = silenzioso, Full = con UI -->
+  <Display Level="None" AcceptEULA="TRUE" />
+
+  <!-- Logging (opzionale) -->
+  <!-- <Logging Level="Standard" Path="%temp%" /> -->
+
+</Configuration>
