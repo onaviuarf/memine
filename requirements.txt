@@ -1,0 +1,4 @@
+# Core dependencies
+# No external dependencies required for core functionality
+
+# Development dependencies (install with: pip install -r requirements-dev.txt)
